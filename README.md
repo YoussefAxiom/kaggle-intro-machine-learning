@@ -65,3 +65,9 @@ The confusion matrix matters more than the accuracy. The model misses 21 of the 
 ## Data
 
 The public Titanic training set, 891 rows. No personal data about anyone living.
+
+## Interview question
+
+**Your model scores well on a 25% hold-out. What could still make that number a lie?**
+
+A hold-out is one sample: with 891 rows the validation set is about 223 rows, so a couple of passengers move the score by a point. It can also leak - if any preprocessing saw the validation rows, the score is optimistic. That is why the next repository in this account, kaggle-intermediate-machine-learning, moves to 5-fold cross-validation and adds a leaked feature on purpose to show the score it produces.
