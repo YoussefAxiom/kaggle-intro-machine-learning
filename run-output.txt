@@ -1,0 +1,19 @@
+rows: 891  survived: 342 (38.4%)
+missing values after cleaning: 0
+training rows: 668  validation rows: 223
+
+decision tree accuracy:  77.6%
+random forest accuracy:  83.4%
+
+random forest confusion matrix on the validation rows
+                 predicted dead  predicted survived
+  actually dead             121                  16
+  actually alive             21                  65
+
+which features the forest leaned on
+  Sex      0.331
+  Fare     0.256
+  Age      0.205
+  Pclass   0.119
+  SibSp    0.054
+  Parch    0.035
