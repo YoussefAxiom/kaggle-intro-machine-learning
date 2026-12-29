@@ -13,5 +13,5 @@
 | --- | --- | --- |
 | Uploaded | done | this repository |
 | Explained | done | the README follows the course order: look, split, fit, score |
-| Practiced | done | two models fitted and scored on rows they never saw |
-| Mastered | **not claimed** | would need a submission scored on a leaderboard the author does not control |
+| Practiced | **not recorded** | the rule is that this level needs Youssef to have solved an exercise himself; nothing stored here is evidence of that |
+| Mastered | **not recorded** | needs evidence beyond the level above, and the cell stays empty without it |
