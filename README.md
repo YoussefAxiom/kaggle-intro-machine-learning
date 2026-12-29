@@ -71,3 +71,26 @@ The public Titanic training set, 891 rows. No personal data about anyone living.
 **Your model scores well on a 25% hold-out. What could still make that number a lie?**
 
 A hold-out is one sample: with 891 rows the validation set is about 223 rows, so a couple of passengers move the score by a point. It can also leak - if any preprocessing saw the validation rows, the score is optimistic. That is why the next repository in this account, kaggle-intermediate-machine-learning, moves to 5-fold cross-validation and adds a leaked feature on purpose to show the score it produces.
+
+## A second exercise: `price_baseline.py`
+
+The Titanic model asks whether a tree can beat a guess. This one asks the same question about house prices and makes the comparison explicit: predict the training mean for every row, then see what a depth-8 tree adds.
+
+```bash
+python3 price_baseline.py                      # real output below
+python3 -m unittest -v test_price_baseline.py  # 5 tests
+```
+
+```
+rows: 20640, train 15480, test 5160
+predict the mean       MAE 0.9138   RMSE 1.1500
+decision tree depth 8  MAE 0.4593   RMSE 0.6627
+
+the tree is 49.7% better on MAE than the mean baseline
+```
+
+The script exits non-zero if the model does not beat the baseline, so "the model works" is a check rather than a feeling.
+
+## Interview question: when do you report RMSE instead of MAE?
+
+MAE is the average miss in the target's own units, so it is what a person reads: "off by about 0.46 hundred-thousand dollars". RMSE squares the errors before averaging, so one bad miss dominates it and it is the metric to report when large errors are the ones that hurt (a badly under-priced listing, a safety margin). Report both when the gap between them is the story: here RMSE is well above MAE for both models, which says the misses are not uniform and a few rows are far off.
